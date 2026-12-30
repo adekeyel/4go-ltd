@@ -2,18 +2,22 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, m } from 'framer-motion'
 import Logo from './Logo.jsx'
+import { useSection } from '../content/ContentContext.jsx'
 
+// Addresses are fixed; the labels are edited in the dashboard under "Header and footer".
 export const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/what-we-do', label: 'What We Do' },
-  { to: '/technology', label: 'Technology' },
-  { to: '/company', label: 'Company' },
-  { to: '/careers', label: 'Careers' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', key: 'nav_home' },
+  { to: '/about', key: 'nav_about' },
+  { to: '/what-we-do', key: 'nav_what' },
+  { to: '/technology', key: 'nav_technology' },
+  { to: '/company', key: 'nav_company' },
+  { to: '/careers', key: 'nav_careers' },
+  { to: '/contact', key: 'nav_contact' },
 ]
 
 export default function Navbar() {
+  const h = useSection('header')
+  const site = useSection('site')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
@@ -50,16 +54,16 @@ export default function Navbar() {
         }`}
       >
         <div className="wrap flex h-16 items-center justify-between">
-          <Link to="/" aria-label="4GO Technology LTD home"><Logo /></Link>
+          <Link to="/" aria-label={`${site.name} home`}><Logo /></Link>
   
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>
+              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{h[l.key]}</NavLink>
             ))}
           </nav>
   
           <div className="flex items-center gap-3">
-            <Link to="/contact" className="btn-primary hidden sm:inline-flex">Talk to 4GO</Link>
+            <Link to="/contact" className="btn-primary hidden sm:inline-flex">{h.button}</Link>
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
@@ -97,10 +101,10 @@ export default function Navbar() {
                     `border-b border-line py-4 font-display text-2xl ${isActive ? 'text-signal' : 'text-ink'}`
                   }
                 >
-                  {l.label}
+                  {h[l.key]}
                 </NavLink>
               ))}
-              <Link to="/contact" className="btn-primary mt-8">Talk to 4GO</Link>
+              <Link to="/contact" className="btn-primary mt-8">{h.button}</Link>
             </div>
           </m.nav>
         )}

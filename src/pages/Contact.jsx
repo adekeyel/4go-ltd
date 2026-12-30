@@ -17,11 +17,11 @@ export default function Contact() {
           <ContactForm />
           <aside aria-label="Company contact details" className="space-y-8 lg:pt-1">
             <div className="border-t border-ink pt-5">
-              <h2 className="text-xl font-bold">Email</h2>
+              <h2 className="text-xl font-bold">{c.email_label}</h2>
               <p className="mt-2 text-slate">{c.email}</p>
             </div>
             <div className="border-t border-ink pt-5">
-              <h2 className="text-xl font-bold">Location</h2>
+              <h2 className="text-xl font-bold">{c.location_label}</h2>
               <p className="mt-2 text-slate">{c.location}</p>
             </div>
           </aside>

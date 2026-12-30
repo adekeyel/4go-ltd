@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { API } from '../content/ContentContext.jsx'
+import { API, useSection } from '../content/ContentContext.jsx'
 import { COUNTRIES, NIGERIA, NIGERIAN_STATES } from '../data/places.js'
 import {
-  CV_MAX_BYTES, FIELD_ORDER, QUALIFICATIONS, buildApplicationForm, emptyApplication, validateApplication,
+  FIELD_ORDER, QUALIFICATIONS, buildApplicationForm, emptyApplication, validateApplication,
 } from '../data/applicationRules.js'
 
 const fid = (k) => `apply-${k}`
@@ -20,6 +20,7 @@ function Field({ name, label, error, hint, children }) {
 }
 
 export default function ApplyForm({ positions, positionId, onPositionChange }) {
+  const t = useSection('careers_form')
   const [values, setValues] = useState(emptyApplication)
   const [file, setFile] = useState(null)
   const [fileKey, setFileKey] = useState(0) // changing this resets the native file input
@@ -96,11 +97,11 @@ export default function ApplyForm({ positions, positionId, onPositionChange }) {
   if (status === 'success') {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="border border-ink bg-paper p-8 sm:p-10">
-        <h3 className="text-3xl font-bold">Application sent.</h3>
+        <h3 className="text-3xl font-bold">{t.success_title}</h3>
         <p className="mt-4 max-w-md leading-relaxed text-slate">
-          Thank you for applying to 4GO Technology LTD. We have received your application and will contact you at the email address you gave if we would like to take it further.
+          {t.success_text}
         </p>
-        <button type="button" className="btn-quiet mt-8" onClick={() => setStatus('idle')}>Submit another application</button>
+        <button type="button" className="btn-quiet mt-8" onClick={() => setStatus('idle')}>{t.again}</button>
       </div>
     )
   }
@@ -116,46 +117,46 @@ export default function ApplyForm({ positions, positionId, onPositionChange }) {
       )}
       {status === 'error' && (
         <p role="alert" className="border-l-4 border-[#B3261E] bg-mist px-4 py-3 text-sm">
-          {message || 'Your application was not sent. Check your connection and try again.'}
+          {message || t.error}
         </p>
       )}
 
-      <Field name="position_id" label="Position" error={errors.position_id}>
+      <Field name="position_id" label={t.position} error={errors.position_id}>
         <select {...a11y('position_id')} onChange={(e) => { onPositionChange(e.target.value); clear('position_id') }}>
-          <option value="">General application (no specific role)</option>
+          <option value="">{t.general}</option>
           {positions.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
         </select>
       </Field>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field name="full_name" label="Full name" error={errors.full_name}>
+        <Field name="full_name" label={t.full_name} error={errors.full_name}>
           <input type="text" autoComplete="name" maxLength={120} {...a11y('full_name')} />
         </Field>
-        <Field name="age" label="Age" error={errors.age}>
+        <Field name="age" label={t.age} error={errors.age}>
           <input type="text" inputMode="numeric" autoComplete="off" maxLength={3} {...a11y('age')} />
         </Field>
-        <Field name="email" label="Email" error={errors.email}>
+        <Field name="email" label={t.email} error={errors.email}>
           <input type="email" autoComplete="email" maxLength={254} {...a11y('email')} />
         </Field>
-        <Field name="phone" label="Phone number" error={errors.phone}>
+        <Field name="phone" label={t.phone} error={errors.phone}>
           <input type="tel" autoComplete="tel" maxLength={40} {...a11y('phone')} />
         </Field>
       </div>
 
-      <Field name="address" label="Address" error={errors.address}>
+      <Field name="address" label={t.address} error={errors.address}>
         <input type="text" autoComplete="street-address" maxLength={300} {...a11y('address')} />
       </Field>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field name="country" label="Country" error={errors.country}>
+        <Field name="country" label={t.country} error={errors.country}>
           <select autoComplete="country-name" {...a11y('country')}>
             {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </Field>
-        <Field name="state" label="State" error={errors.state}>
+        <Field name="state" label={t.state} error={errors.state}>
           {isNigeria ? (
             <select autoComplete="address-level1" {...a11y('state')}>
-              <option value="">Choose your state</option>
+              <option value="">{t.state_placeholder}</option>
               {NIGERIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           ) : (
@@ -165,21 +166,21 @@ export default function ApplyForm({ positions, positionId, onPositionChange }) {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field name="qualification" label="Highest educational qualification" error={errors.qualification}>
+        <Field name="qualification" label={t.qualification} error={errors.qualification}>
           <select {...a11y('qualification')}>
-            <option value="">Choose one</option>
+            <option value="">{t.choose}</option>
             {QUALIFICATIONS.map((q) => <option key={q} value={q}>{q}</option>)}
           </select>
         </Field>
-        <Field name="course_of_study" label="Course of study" error={errors.course_of_study}>
+        <Field name="course_of_study" label={t.course} error={errors.course_of_study}>
           <input type="text" maxLength={160} {...a11y('course_of_study')} />
         </Field>
-        <Field name="years_experience" label="Years of experience" error={errors.years_experience} hint="Enter 0 if you have none yet.">
+        <Field name="years_experience" label={t.experience} error={errors.years_experience} hint={t.experience_hint}>
           <input type="text" inputMode="numeric" autoComplete="off" maxLength={3} {...a11y('years_experience')} />
         </Field>
       </div>
 
-      <Field name="cv" label="CV" error={errors.cv} hint={`PDF, DOC or DOCX, up to ${CV_MAX_BYTES / 1024 / 1024} MB.`}>
+      <Field name="cv" label={t.cv} error={errors.cv} hint={t.cv_hint}>
         <input
           key={fileKey}
           id={fid('cv')}
@@ -200,12 +201,12 @@ export default function ApplyForm({ positions, positionId, onPositionChange }) {
       </div>
 
       <p className="text-xs leading-relaxed text-slate">
-        By applying you agree that 4GO Technology LTD may use these details, including your CV, to consider your application.
-        See our <Link to="/privacy" className="underline">Privacy Policy</Link>.
+        {t.consent}{' '}
+        {t.privacy_prefix} <Link to="/privacy" className="underline">{t.privacy_link}</Link>.
       </p>
 
       <button type="submit" className="btn-primary w-full sm:w-auto disabled:opacity-60" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending...' : 'Submit application'}
+        {status === 'sending' ? t.sending : t.submit}
       </button>
     </form>
   )

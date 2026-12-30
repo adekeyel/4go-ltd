@@ -1,13 +1,5 @@
 import { useRef, useState } from 'react'
-import { API } from '../content/ContentContext.jsx'
-
-const topics = [
-  'Building a new product',
-  'Improving an existing platform',
-  'Technology consulting',
-  'Partnership',
-  'Something else',
-]
+import { API, useSection } from '../content/ContentContext.jsx'
 
 const empty = { name: '', company: '', email: '', phone: '', topic: '', message: '', website: '' }
 
@@ -27,7 +19,7 @@ function Field({ id, label, optional, error, children }) {
     <div>
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
-        {optional && <span className="font-normal text-slate"> (optional)</span>}
+        {optional && <span className="font-normal text-slate"> {optional}</span>}
       </label>
       {children}
       {error && (
@@ -38,6 +30,9 @@ function Field({ id, label, optional, error, children }) {
 }
 
 export default function ContactForm() {
+  const t = useSection('contact_form')
+  // One topic per line. The server accepts topics of up to 120 characters.
+  const topics = [...new Set(String(t.topics).split('\n').map((x) => x.trim().slice(0, 120)).filter(Boolean))]
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | success | error
@@ -101,12 +96,11 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="border border-ink p-8 sm:p-10">
-        <h2 className="text-3xl font-bold">Message sent.</h2>
+        <h2 className="text-3xl font-bold">{t.success_title}</h2>
         <p className="mt-4 max-w-md leading-relaxed text-slate">
-          Thank you for contacting 4GO Technology LTD. We have received your message and will reply to the email address
-          you provided.
+          {t.success_text}
         </p>
-        <button type="button" className="btn-quiet mt-8" onClick={() => setStatus('idle')}>Send another message</button>
+        <button type="button" className="btn-quiet mt-8" onClick={() => setStatus('idle')}>{t.again}</button>
       </div>
     )
   }
@@ -122,33 +116,33 @@ export default function ContactForm() {
       )}
       {status === 'error' && (
         <p role="alert" className="border-l-4 border-[#B3261E] bg-mist px-4 py-3 text-sm">
-          Your message was not sent. Check your connection and try again, or email us directly.
+          {t.error}
         </p>
       )}
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="name" label="Name" error={errors.name}>
+        <Field id="name" label={t.name} error={errors.name}>
           <input type="text" autoComplete="name" {...a11y('name')} />
         </Field>
-        <Field id="company" label="Company" optional>
+        <Field id="company" label={t.company} optional={t.optional}>
           <input type="text" autoComplete="organization" {...a11y('company')} />
         </Field>
-        <Field id="email" label="Email" error={errors.email}>
+        <Field id="email" label={t.email} error={errors.email}>
           <input type="email" autoComplete="email" {...a11y('email')} />
         </Field>
-        <Field id="phone" label="Phone" optional error={errors.phone}>
+        <Field id="phone" label={t.phone} optional={t.optional} error={errors.phone}>
           <input type="tel" autoComplete="tel" {...a11y('phone')} />
         </Field>
       </div>
 
-      <Field id="topic" label="What can we help you with?" error={errors.topic}>
+      <Field id="topic" label={t.topic} error={errors.topic}>
         <select {...a11y('topic')}>
-          <option value="">Choose one</option>
-          {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+          <option value="">{t.choose}</option>
+          {topics.map((x) => <option key={x} value={x}>{x}</option>)}
         </select>
       </Field>
 
-      <Field id="message" label="Message" error={errors.message}>
+      <Field id="message" label={t.message} error={errors.message}>
         <textarea rows={6} {...a11y('message')} />
       </Field>
 
@@ -159,7 +153,7 @@ export default function ContactForm() {
       </div>
 
       <button type="submit" className="btn-primary w-full sm:w-auto disabled:opacity-60" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending...' : 'Send message'}
+        {status === 'sending' ? t.sending : t.submit}
       </button>
     </form>
   )

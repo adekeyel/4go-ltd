@@ -1,10 +1,12 @@
+import { useSection } from '../content/ContentContext.jsx'
+
 const nodes = [
-  { label: 'Web', x: 80, y: 100 },
-  { label: 'Backend', x: 80, y: 260 },
-  { label: 'Cloud', x: 80, y: 420 },
-  { label: 'Mobile', x: 480, y: 100 },
-  { label: 'Data', x: 480, y: 260 },
-  { label: 'Integrations', x: 480, y: 420 },
+  { key: 'web', x: 80, y: 100 },
+  { key: 'backend', x: 80, y: 260 },
+  { key: 'cloud', x: 80, y: 420 },
+  { key: 'mobile', x: 480, y: 100 },
+  { key: 'data', x: 480, y: 260 },
+  { key: 'integrations', x: 480, y: 420 },
 ]
 
 // Each path runs from the core to a node. Pulses travel along them.
@@ -18,11 +20,13 @@ const paths = [
 ]
 
 export default function HeroVisual() {
+  const t = useSection('hero_visual')
+  const site = useSection('site')
   return (
     <svg
       viewBox="0 0 560 520"
       role="img"
-      aria-label="Diagram of a central 4GO core connected to web, backend, cloud, mobile, data and integrations"
+      aria-label={`Diagram of a central ${site.name} core connected to ${nodes.map((n) => t[n.key]).join(', ')}`}
       className="h-auto w-full"
     >
       <g fill="none" stroke="#0C1220" strokeWidth="1.5" strokeLinejoin="round">
@@ -32,7 +36,7 @@ export default function HeroVisual() {
       </g>
 
       {nodes.map((n) => (
-        <g key={n.label}>
+        <g key={n.key}>
           <rect x={n.x - 50} y={n.y - 22} width="100" height="44" rx="4" fill="#FFFFFF" stroke="#0C1220" strokeWidth="1.5" />
           <text
             x={n.x}
@@ -43,13 +47,13 @@ export default function HeroVisual() {
             fontWeight="600"
             fill="#0C1220"
           >
-            {n.label}
+            {t[n.key]}
           </text>
         </g>
       ))}
 
       <rect x="195" y="200" width="170" height="120" rx="4" fill="#FFFFFF" stroke="#0C1220" strokeWidth="1.5" />
-      <image href="/logo.png" x="207" y="224.7" width="146" height="70.6" preserveAspectRatio="xMidYMid meet" />
+      <image href={site.logo} x="207" y="224.7" width="146" height="70.6" preserveAspectRatio="xMidYMid meet" />
 
       <g className="hero-pulses" fill="#1B4DFF">
         {paths.map((p) => (

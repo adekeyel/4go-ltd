@@ -26,7 +26,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Legal sectionKey="privacy" />} />
         <Route path="/terms" element={<Legal sectionKey="terms" />} />
-        <Route path="*" element={<Page title="Page not found" noindex desc="That page does not exist. Use the menu to find what you need." />} />
+        <Route path="*" element={<Page />} />
       </Route>
     </Routes>
   )

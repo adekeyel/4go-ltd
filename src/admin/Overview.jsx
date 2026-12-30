@@ -21,7 +21,7 @@ export default function Overview({ goTo }) {
       <div>
         <h1 className="text-3xl font-bold">Website admin</h1>
         <p className="mt-2 text-slate">
-          Edit the text, lists and legal pages of the 4GO website. Changes appear on the site within about a minute.
+          Edit the text, lists, logos and legal pages on every page of the 4GO website. Changes appear on the site within about a minute.
         </p>
       </div>
 

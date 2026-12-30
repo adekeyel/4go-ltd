@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useSection } from '../content/ContentContext.jsx'
 
 const SITE = 'https://www.4go.com.ng'
 
@@ -13,8 +14,9 @@ function setMeta(attr, key, content) {
 }
 
 export default function Seo({ title, description, path = '/', noindex = false }) {
+  const { name } = useSection('site')
   useEffect(() => {
-    const full = path === '/' ? title : `${title} | 4GO Technology LTD`
+    const full = path === '/' ? title : `${title} | ${name}`
     document.title = full
     setMeta('name', 'description', description)
     setMeta('property', 'og:title', full)
@@ -34,6 +36,6 @@ export default function Seo({ title, description, path = '/', noindex = false })
       document.head.appendChild(link)
     }
     link.href = SITE + path
-  }, [title, description, path, noindex])
+  }, [title, description, path, noindex, name])
   return null
 }

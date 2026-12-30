@@ -8,7 +8,9 @@ export default function SectionEditor({ sectionKey }) {
   const { sections, saveSection, resetSection } = useAdmin()
   const schema = sectionsSchema[sectionKey]
   const stored = sections[sectionKey]
-  const initial = useMemo(() => ({ ...(defaults.sections[sectionKey] || {}), ...(stored || {}) }), [stored, sectionKey])
+  // Compared by content, so reloading after another block is saved does not wipe unsaved typing here.
+  const saved = JSON.stringify(stored || {})
+  const initial = useMemo(() => ({ ...(defaults.sections[sectionKey] || {}), ...JSON.parse(saved) }), [saved, sectionKey])
   const [form, setForm] = useState(initial)
   const [busy, setBusy] = useState(false)
 

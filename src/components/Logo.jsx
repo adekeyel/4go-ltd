@@ -1,10 +1,11 @@
+import { useSection } from '../content/ContentContext.jsx'
+
 export default function Logo({ light = false, className = '' }) {
+  const site = useSection('site')
   return (
     <img
-      src={light ? '/logo-light.png' : '/logo.png'}
-      alt="4GO Technology LTD"
-      width="937"
-      height="453"
+      src={light ? site.logo_light : site.logo}
+      alt={site.name}
       className={`h-10 w-auto select-none ${className}`}
       draggable="false"
     />

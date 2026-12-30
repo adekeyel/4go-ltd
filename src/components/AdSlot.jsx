@@ -1,9 +1,9 @@
-import { useItems } from '../content/ContentContext.jsx'
+import { useItems, useSection } from '../content/ContentContext.jsx'
 
 const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u.trim()) ? u.trim() : null)
 const safeImage = (u) => typeof u === 'string' && /^(https?:\/\/|\/)/i.test(u.trim())
 
-const LABELS = { 'About our company': 'About 4GO', 'Our product': 'From 4GO', 'Partner or sponsor': 'Sponsored' }
+const LABEL_KEYS = { 'About our company': 'company', 'Our product': 'product', 'Partner or sponsor': 'sponsor' }
 
 // Shows one promotion chosen in the admin. `page` is the page name used in the admin ("Home", "About", ...);
 // `index` picks the 1st, 2nd... matching promotion, so two slots on one page never repeat the same banner.
@@ -11,6 +11,7 @@ const debugOn = () => typeof window !== 'undefined' && /[?&]adsdebug=1\b/.test(w
 
 export default function AdSlot({ page, index = 0 }) {
   const all = useItems('promotions')
+  const t = useSection('promo_labels')
   const matches = all.filter((p) => safeImage(p.image) && p.title && (!p.page || p.page === 'All pages' || p.page === page))
   const p = matches[index]
 
@@ -28,7 +29,7 @@ export default function AdSlot({ page, index = 0 }) {
 
   const url = safeUrl(p.link)
   const external = url && p.type === 'Partner or sponsor'
-  const label = LABELS[p.type] || LABELS['About our company']
+  const label = t[LABEL_KEYS[p.type] || 'company']
   const layout = p.layout || 'Wide banner'
   const side = layout !== 'Wide banner'
 
@@ -54,7 +55,7 @@ export default function AdSlot({ page, index = 0 }) {
           className="btn-primary mt-6 shrink-0 self-start sm:mt-0"
           {...(external ? { target: '_blank', rel: 'sponsored noopener noreferrer' } : { target: '_blank', rel: 'noopener noreferrer' })}
         >
-          {p.cta || 'Learn more'}
+          {p.cta || t.button}
           <span className="sr-only"> about {p.title} (opens in a new tab)</span>
         </a>
       )}

@@ -25,7 +25,7 @@ function Bullets({ title, text }) {
   )
 }
 
-function Position({ p, onApply }) {
+function Position({ p, onApply, t }) {
   const tags = [p.department, p.location, p.type].filter(Boolean)
   const hasDetails = lines(p.responsibilities).length > 0 || lines(p.requirements).length > 0
   return (
@@ -36,20 +36,20 @@ function Position({ p, onApply }) {
           {tags.map((t, i) => (
             <li key={t + i} className="border border-line px-3 py-1 text-xs font-medium">{t}</li>
           ))}
-          {p.closes && <li className="px-1 text-xs text-slate">Apply by {p.closes}</li>}
+          {p.closes && <li className="px-1 text-xs text-slate">{t.closes_label} {p.closes}</li>}
         </ul>
       )}
       {p.summary && <p className="mt-5 max-w-2xl whitespace-pre-line leading-relaxed text-slate">{p.summary}</p>}
       {hasDetails && (
         <details className="mt-6 max-w-2xl">
-          <summary className="cursor-pointer select-none text-sm font-semibold text-signal">Role details</summary>
+          <summary className="cursor-pointer select-none text-sm font-semibold text-signal">{t.details_label}</summary>
           <div className="mt-5 space-y-6">
-            <Bullets title="What you will do" text={p.responsibilities} />
-            <Bullets title="What we are looking for" text={p.requirements} />
+            <Bullets title={t.responsibilities_title} text={p.responsibilities} />
+            <Bullets title={t.requirements_title} text={p.requirements} />
           </div>
         </details>
       )}
-      <button type="button" className="btn-primary mt-8" onClick={() => onApply(p.id)} aria-label={`Apply for ${p.title}`}>Apply for this role</button>
+      <button type="button" className="btn-primary mt-8" onClick={() => onApply(p.id)} aria-label={`${t.role_button}: ${p.title}`}>{t.role_button}</button>
     </li>
   )
 }
@@ -59,6 +59,7 @@ export default function Careers() {
   const seo = useSection('seo_careers')
   const hero = useSection('careers_hero')
   const empty = useSection('careers_empty')
+  const t = useSection('careers_page')
   const positions = useItems('positions')
   const [params] = useSearchParams()
   const wanted = params.get('position')
@@ -82,12 +83,12 @@ export default function Careers() {
       <PageHero title={hero.title} intro={hero.intro} />
       <section className="py-20 sm:py-24" aria-labelledby="roles-heading">
         <div className="wrap">
-          <h2 id="roles-heading" className="text-4xl font-bold sm:text-5xl">Open positions</h2>
+          <h2 id="roles-heading" className="text-4xl font-bold sm:text-5xl">{t.roles_heading}</h2>
           {positions.length === 0 ? (
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate">{empty.text}</p>
           ) : (
             <ul className="mt-12 divide-y divide-line border-y border-ink">
-              {positions.map((p) => <Position key={p.id} p={p} onApply={applyFor} />)}
+              {positions.map((p) => <Position key={p.id} p={p} onApply={applyFor} t={t} />)}
             </ul>
           )}
         </div>
@@ -96,11 +97,9 @@ export default function Careers() {
       <section id="apply" className="scroll-mt-20 border-t border-line bg-mist py-20 sm:py-24" aria-labelledby="apply-heading">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <h2 id="apply-heading" className="text-4xl font-bold sm:text-5xl">Apply</h2>
+            <h2 id="apply-heading" className="text-4xl font-bold sm:text-5xl">{t.apply_heading}</h2>
             <p className="mt-6 max-w-sm text-lg leading-relaxed text-slate">
-              {positions.length > 0
-                ? 'Choose a role and tell us about yourself. You can also send a general application.'
-                : 'There are no open roles right now, but you can still send a general application.'}
+              {positions.length > 0 ? t.apply_text : t.apply_text_empty}
             </p>
           </div>
           <ApplyForm positions={positions} positionId={selected} onPositionChange={setSelected} />

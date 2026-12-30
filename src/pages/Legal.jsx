@@ -9,7 +9,7 @@ export default function Legal({ sectionKey }) {
   const blocks = String(s.body || '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)
   return (
     <>
-      <Seo path={pathname} title={s.title} description={`${s.title} for 4GO Technology LTD.`} />
+      <Seo path={pathname} title={s.title} description={s.description} />
       <section className="wrap py-20 sm:py-28">
         <h1 className="text-4xl font-bold sm:text-5xl">{s.title}</h1>
         <div className="mt-10 max-w-2xl space-y-5 leading-relaxed text-slate">
