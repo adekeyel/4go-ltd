@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAdmin } from './AdminContext.js'
+import { pages } from './schema.js'
 
 export default function Overview({ goTo }) {
   const { counts, appCounts, sections, items, importDefaults } = useAdmin()
@@ -38,11 +39,18 @@ export default function Overview({ goTo }) {
         </div>
       </dl>
 
+      <section aria-labelledby="edit-heading">
+        <h2 id="edit-heading" className="text-xl font-bold">Choose what to edit</h2>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {pages.map((p) => (
+            <button key={p.id} type="button" className="btn-quiet !justify-start bg-paper" onClick={() => goTo(p.id)}>{p.label}</button>
+          ))}
+        </div>
+      </section>
+
       <div className="flex flex-wrap gap-3">
-        <button type="button" className="btn-primary" onClick={() => goTo('home')}>Edit the home page</button>
         <button type="button" className="btn-quiet" onClick={() => goTo('messages')}>Open messages</button>
         <button type="button" className="btn-quiet" onClick={() => goTo('applications')}>Open applications</button>
-        <button type="button" className="btn-quiet" onClick={() => goTo('careers')}>Manage positions</button>
         <Link to="/" className="btn-quiet" target="_blank" rel="noopener noreferrer">View the site</Link>
       </div>
 

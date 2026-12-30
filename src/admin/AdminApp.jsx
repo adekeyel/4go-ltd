@@ -210,14 +210,14 @@ export default function AdminApp() {
         </header>
 
         <div className="grid gap-0 lg:grid-cols-[15rem_1fr]">
-          <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto border-b border-line bg-paper p-2 lg:block lg:min-h-[calc(100vh-4rem)] lg:space-y-1 lg:border-b-0 lg:border-r lg:p-4">
+          <nav aria-label="Admin sections" className="flex flex-wrap content-start gap-1 border-b border-line bg-paper p-2 lg:block lg:min-h-[calc(100vh-4rem)] lg:space-y-1 lg:border-b-0 lg:border-r lg:p-4">
             {nav.map((n) => (
               <button
                 key={n.id}
                 type="button"
                 aria-current={view === n.id ? 'page' : undefined}
                 onClick={() => setView(n.id)}
-                className={'flex w-full shrink-0 items-center justify-between whitespace-nowrap rounded-md px-3 py-2 text-left text-sm font-medium transition-colors lg:whitespace-normal ' +
+                className={'flex items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors lg:w-full ' +
                   (view === n.id ? 'bg-ink text-white' : 'text-ink hover:bg-mist')}
               >
                 {n.label}

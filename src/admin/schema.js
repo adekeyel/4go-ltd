@@ -145,15 +145,17 @@ export const pages = [
   { id: 'company', label: 'Company', path: '/company', blocks: [S('company_hero'), ...PHILOSOPHY, ...WHY, ...PORTFOLIO, S('cta'), S('seo_company')] },
   { id: 'careers', label: 'Careers', path: '/careers', blocks: [S('careers_hero'), S('careers_page'), L('positions'), S('careers_empty'), S('careers_form'), S('seo_careers')], defaultOpen: 2, hint: 'Applications from visitors arrive under Applications in the menu.' },
   { id: 'contact', label: 'Contact', path: '/contact', blocks: [S('contact'), S('contact_form'), S('seo_contact')] },
-  { id: 'chrome', label: 'Header and footer', path: '/', blocks: [S('site'), S('header'), S('footer'), S('contact')], hint: 'These appear on every page.' },
+  { id: 'header', label: 'Header and logos', path: '/', blocks: [S('site'), S('header')], hint: 'These appear on every page.' },
+  { id: 'footer', label: 'Footer', path: '/', blocks: [S('footer'), S('contact')], hint: 'The footer appears on every page. Its email and location are in the second block.' },
   { id: 'promotions', label: 'Promotions', blocks: [L('promotions'), S('promo_labels')], hint: 'Upload images that tell the company story or promote products. They show on the pages you choose.' },
-  { id: 'legal', label: 'Legal pages', path: '/privacy', blocks: [S('privacy'), S('terms')] },
+  { id: 'privacy', label: 'Privacy Policy', path: '/privacy', blocks: [S('privacy')] },
+  { id: 'terms', label: 'Terms of Use', path: '/terms', blocks: [S('terms')] },
   { id: 'notfound', label: 'Page not found', blocks: [S('not_found')], hint: 'Shown when a visitor follows a broken link.' },
   { id: 'seo', label: 'Search appearance', blocks: [S('seo_home'), S('seo_about'), S('seo_whatwedo'), S('seo_technology'), S('seo_company'), S('seo_careers'), S('seo_contact')], hint: 'How each page looks in browser tabs, Google results and link previews.' },
 ]
 
 // Other website pages that also show this block.
-const SITE_PAGES = ['home', 'about', 'whatwedo', 'technology', 'company', 'careers', 'contact', 'chrome']
+const SITE_PAGES = ['home', 'about', 'whatwedo', 'technology', 'company', 'careers', 'contact', 'header', 'footer']
 export function alsoOn(pageId, block) {
   return pages
     .filter((p) => p.id !== pageId && SITE_PAGES.includes(p.id) && p.blocks.some((b) => b.type === block.type && b.key === block.key))
